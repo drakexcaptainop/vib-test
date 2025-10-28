@@ -1,11 +1,17 @@
-[X, y ] = load;
+[X, y ] = iris_dataset;
 X = X';
 y = y';
+idx = cellfun(@fmx,mat2cell( y, ones(size(y, 1), 1), 3));
 %%
 
 softmax( [0, 0, 1; 0, 1, 0] )
+encoder_net = [ featureInputLayer(4, "Normalization","zscore"),
+    fullyConnectedLayer(3), reluLayer, fullyConnectedLayer(2)]
+decoder_net = [ featureInputLayer(2,"Normalization","zerocenter"),
+    fullyConnectedLayer(3), reluLayer, fullyConnectedLayer(numel(unique(idx)))]
 
 %%
+
 
 function Sx = sample_empirical(X, N)
 Dx = size(X, 2);    
@@ -23,6 +29,10 @@ end
 function Sy = sample_decoder(Sz, decoderNet, N)
 yprobs = softmax(forward( decoderNet, Sz )');
 Sy = mnrnd(1, yprobs, N);
+end
+
+function i=fmx(r)
+[~,i]=max(r);
 end
 
 function Sxzy = sample_joint( X, xdim, zdim, ydim, encoderNet, decoderNet, N )
