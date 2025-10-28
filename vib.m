@@ -1,7 +1,7 @@
-[X, y ] = iris_dataset;
+[X, y ] = dataset;
 X = X';
 y = y';
-idx = cellfun(@fmx,mat2cell( y, ones(size(y, 1), 1), 3));
+idx = cellfun(@fmx,mat2cell( y, ones(size(y, 1), 1), size(y, 2)));
 %%
 
 softmax( [0, 0, 1; 0, 1, 0] )
