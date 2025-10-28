@@ -5,9 +5,9 @@ idx = cellfun(@fmx,mat2cell( y, ones(size(y, 1), 1), size(y, 2)));
 %%
 
 softmax( [0, 0, 1; 0, 1, 0] )
-encoder_net = [ featureInputLayer(4, "Normalization","zscore"),
+encoderNet = [ featureInputLayer(4, "Normalization","zscore"),
     fullyConnectedLayer(3), reluLayer, fullyConnectedLayer(2)]
-decoder_net = [ featureInputLayer(2,"Normalization","zerocenter"),
+decoderNet = [ featureInputLayer(2,"Normalization","zerocenter"),
     fullyConnectedLayer(3), reluLayer, fullyConnectedLayer(numel(unique(idx)))]
 
 %%
